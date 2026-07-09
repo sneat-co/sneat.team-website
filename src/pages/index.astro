@@ -1,0 +1,348 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const tools = [
+  {
+    icon: "🔄",
+    title: "Sprints & Retros",
+    pill: { label: "Coming back", kind: "live" },
+    text: "The ScrumSpace revival. Run retro sessions with feedback cards, group them into themes, vote on what matters and keep the discussion on time with built-in timers.",
+    points: ["Feedback cards & grouping", "Dot voting", "Discussion timers"],
+  },
+  {
+    icon: "🌅",
+    title: "Daily standups",
+    pill: { label: "Coming back", kind: "live" },
+    text: "A focused board per team member — yesterday, today, blockers. Comment asynchronously or run the live standup with a per-person timer so nobody monologues.",
+    points: ["Per-member boards", "Comments & follow-ups", "Per-person timers"],
+  },
+  {
+    icon: "📈",
+    title: "Moodometer — team mood pulse",
+    pill: { label: "Waitlist open", kind: "live" },
+    text: "Anonymous one-tap mood check-ins, charted per sprint and surfaced in your retros — so the retro starts from how the team actually feels.",
+    points: ["Anonymous check-ins", "Sprint & retro trends", "5-second pulse"],
+    href: "https://moodometer.alexander-trakhimenok.workers.dev",
+    linkLabel: "Visit Moodometer →",
+  },
+];
+
+const platform = [
+  {
+    icon: "🏠",
+    title: "One team space",
+    text: "Your team lives in a Sneat space. Set it up once — sprints, standups and mood pulse all share it.",
+  },
+  {
+    icon: "👥",
+    title: "Members & roles",
+    text: "The same members everywhere: who's in the standup is who's in the retro and who's on the pulse.",
+  },
+  {
+    icon: "✉️",
+    title: "Invites that just work",
+    text: "Invite by link or email once. New joiners land in every ritual — no per-tool onboarding.",
+  },
+];
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Your team's rituals, <span class="accent">in one place.</span></h1>
+      <p class="lede">
+        Sprints &amp; retrospectives, daily standups and an anonymous team mood
+        pulse — for small business and agile teams. One team space, many tools,
+        built on the Sneat platform.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+        <a class="btn btn-secondary" href="#suite">Explore the suite</a>
+      </div>
+
+      <p class="microcopy">
+        🔄 Retros with cards &amp; voting · 🌅 Standup boards &amp; timers · 📈
+        Anonymous mood trends
+      </p>
+    </div>
+  </section>
+
+  <!-- The suite -->
+  <section id="suite" class="section">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">The suite</p>
+        <h2>Three rituals, one team space</h2>
+      </div>
+      <div class="grid grid-3 tools">
+        {tools.map((t) => (
+          <article class="tool-card">
+            <div class="tool-top">
+              <span class="tool-icon" aria-hidden="true">{t.icon}</span>
+              <span class={`pill pill-${t.pill.kind}`}>{t.pill.label}</span>
+            </div>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <ul class="tool-points">
+              {t.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+            {t.href && (
+              <a class="tool-link" href={t.href} target="_blank" rel="noopener">
+                {t.linkLabel}
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="suite-note text-center">
+        Moodometer already has its own waitlist —
+        <a
+          href="https://moodometer.alexander-trakhimenok.workers.dev"
+          target="_blank"
+          rel="noopener">take a look</a
+        > (moodometer.app coming). Sprints &amp; Retros and standups are in active
+        revival and roll out here first.
+      </p>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section id="platform" class="section soft">
+    <div class="container">
+      <div class="text-center section-head">
+        <p class="eyebrow">Powered by the Sneat platform</p>
+        <h2>Set up the team once, use every tool</h2>
+      </div>
+      <div class="grid grid-3">
+        {platform.map((f) => (
+          <div class="step">
+            <span class="step-icon" aria-hidden="true">{f.icon}</span>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </div>
+        ))}
+      </div>
+      <p class="suite-note text-center">
+        Spaces, members and invites come from
+        <a href="https://sneat.co" target="_blank" rel="noopener">sneat.co</a> —
+        the same foundation behind the whole Sneat ecosystem.
+      </p>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section id="waitlist" class="section">
+    <div class="container text-center waitlist">
+      <p class="eyebrow">Early access</p>
+      <h2>Be first when the rituals return</h2>
+      <p>
+        Sneat.team is rolling out with the Sprints &amp; Retros revival. Leave
+        your email and we'll invite you as teams come on board.
+      </p>
+
+      <form id="waitlist-form" class="waitlist-form" novalidate>
+        <label class="visually-hidden" for="waitlist-email">Work email</label>
+        <input
+          id="waitlist-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@yourteam.com"
+        />
+        <button class="btn btn-primary" type="submit">Join the waitlist</button>
+      </form>
+      <p class="form-note" id="waitlist-note">
+        No spam — one email when your invite is ready.
+      </p>
+      <p class="form-thanks" id="waitlist-thanks" hidden>
+        🎉 You're on the list — we'll be in touch when your invite is ready.
+      </p>
+      <p class="form-error" id="waitlist-error" hidden>
+        That didn't work — please check the email address and try again.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("waitlist-form") as HTMLFormElement;
+  const note = document.getElementById("waitlist-note")!;
+  const thanks = document.getElementById("waitlist-thanks")!;
+  const error = document.getElementById("waitlist-error")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    error.hidden = true;
+    const email = (
+      form.elements.namedItem("email") as HTMLInputElement
+    ).value.trim();
+    const button = form.querySelector("button")!;
+    button.disabled = true;
+    try {
+      const res = await fetch("/waitlist", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, source: "landing" }),
+      });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (res.ok && data.ok) {
+        form.hidden = true;
+        note.hidden = true;
+        thanks.hidden = false;
+      } else {
+        error.hidden = false;
+      }
+    } catch {
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .hero {
+    background: linear-gradient(
+      135deg,
+      var(--as-hero-1) 0%,
+      var(--as-hero-2) 100%
+    );
+    padding-block: var(--space-5);
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+  }
+  .hero .accent {
+    color: var(--color-accent);
+  }
+  .lede {
+    font-size: 1.15rem;
+    max-width: 56ch;
+    margin-inline: auto;
+    color: var(--as-ink);
+    opacity: 0.82;
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+  .microcopy {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
+  .tools {
+    align-items: stretch;
+  }
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--as-radius);
+    padding: var(--space-3);
+    box-shadow: var(--shadow);
+  }
+  .tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-1);
+  }
+  .tool-icon {
+    font-size: 1.9rem;
+  }
+  .tool-card h3 {
+    font-size: 1.15rem;
+    margin: 0 0 0.4rem;
+  }
+  .tool-card p {
+    font-size: 0.95rem;
+  }
+  .tool-points {
+    list-style: none;
+    margin: 0 0 var(--space-1);
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+  .tool-points li::before {
+    content: "✓ ";
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+  .tool-link {
+    margin-top: auto;
+    font-weight: 700;
+  }
+  .suite-note {
+    max-width: 640px;
+    margin: var(--space-3) auto 0;
+    font-size: 0.95rem;
+  }
+
+  .step {
+    text-align: center;
+    padding: var(--space-2);
+  }
+  .step-icon {
+    font-size: 2rem;
+    display: block;
+  }
+  .step h3 {
+    font-size: 1.1rem;
+    margin-top: 0.4rem;
+  }
+
+  .waitlist {
+    max-width: 640px;
+  }
+  .waitlist-form {
+    display: flex;
+    gap: var(--space-1);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+  }
+  .waitlist-form input {
+    flex: 1 1 260px;
+    max-width: 340px;
+    font: inherit;
+    padding: 0.8rem 1.1rem;
+    border-radius: var(--as-radius-pill);
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+  .waitlist-form input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+  .form-note {
+    font-size: 0.85rem;
+    margin-top: var(--space-1);
+    margin-bottom: 0;
+  }
+  .form-thanks {
+    font-weight: 600;
+    color: var(--color-text);
+    margin-top: var(--space-2);
+  }
+  .form-error {
+    color: var(--color-danger);
+    margin-top: var(--space-1);
+  }
+</style>

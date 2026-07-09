@@ -1,0 +1,122 @@
+---
+const year = 2026;
+---
+
+<footer class="site-footer" id="ecosystem">
+  <div class="container cols">
+    <div class="brand-col">
+      <a href="/" class="brand" aria-label="Sneat.team home"
+        >sneat<span class="tld">.team</span></a
+      >
+      <p>
+        Sprints &amp; retros, daily standups and a team mood pulse — your
+        team's rituals, in one place.
+      </p>
+    </div>
+
+    <nav class="col" aria-label="Product">
+      <h3>Product</h3>
+      <ul>
+        <li><a href="#suite">The suite</a></li>
+        <li><a href="#platform">Powered by Sneat</a></li>
+        <li><a href="#waitlist">Join the waitlist</a></li>
+        <li>
+          <a
+            href="https://moodometer.alexander-trakhimenok.workers.dev"
+            target="_blank"
+            rel="noopener">Moodometer — team mood pulse</a
+          >
+        </li>
+      </ul>
+    </nav>
+
+    <nav class="col" aria-label="Part of the Sneat ecosystem">
+      <h3>Part of the Sneat ecosystem</h3>
+      <ul>
+        <li>
+          <a href="https://sneat.co" target="_blank" rel="noopener"
+            >sneat.co — the Sneat platform</a
+          >
+        </li>
+        <li>
+          <a href="https://sneat.work" target="_blank" rel="noopener"
+            >sneat.work — for service businesses</a
+          >
+        </li>
+        <li>
+          <a href="https://gameboard.live" target="_blank" rel="noopener"
+            >gameboard.live — for sport teams</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container legal">
+    <p>
+      &copy; {year} Sneat.team · Part of the Sneat ecosystem —
+      <a href="https://sneat.co" target="_blank" rel="noopener">sneat.co</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-soft);
+    padding-block: var(--space-4) var(--space-2);
+    margin-top: var(--space-5);
+  }
+  .cols {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+  .brand:hover {
+    text-decoration: none;
+  }
+  .tld {
+    color: var(--color-accent);
+  }
+  .col h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+  }
+  .col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .col a {
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+  .col a:hover {
+    color: var(--color-text);
+  }
+  .legal {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+  .legal p {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  @media (min-width: 720px) {
+    .cols {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+</style>

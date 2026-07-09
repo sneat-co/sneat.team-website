@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sneat Team">
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+  <!-- three team members around a shared space -->
+  <circle cx="32" cy="20" r="6.5" fill="#ffffff"/>
+  <circle cx="17" cy="40" r="6.5" fill="#dbeafe"/>
+  <circle cx="47" cy="40" r="6.5" fill="#dbeafe"/>
+  <!-- connections: one team space, many tools -->
+  <line x1="32" y1="26" x2="19" y2="35" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="32" y1="26" x2="45" y2="35" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="23" y1="42" x2="41" y2="42" stroke="#f59e0b" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

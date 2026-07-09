@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Worker name matches the domain (sneat.team) so it is identifiable in the
+  // Cloudflare dashboard.
+  "name": "sneat-team",
+  "compatibility_date": "2026-06-23",
+  "workers_dev": true,
+  // Landing-only worker: static Astro site + a tiny POST /waitlist API.
+  // run_worker_first keeps the Worker authoritative so /waitlist is handled
+  // in code before the asset layer (see worker.js).
+  "main": "worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  // Waitlist signups: {email, ts, source} keyed by waitlist:<email>.
+  // Created 2026-07-09 as `sneat_team_waitlist`.
+  "kv_namespaces": [
+    {
+      "binding": "WAITLIST",
+      "id": "b89a1b59dbf044528829b9e0c4b247f3"
+    }
+  ]
+  // NOTE: the sneat.team Cloudflare zone EXISTS (id 3575c45b26f1e4e224fec71de78e6745,
+  // created 2026-07-09) but the domain's nameservers do not point to Cloudflare
+  // yet. Enable once NS point to Cloudflare, then redeploy:
+  // "routes": [
+  //   { "pattern": "sneat.team", "custom_domain": true },
+  //   { "pattern": "www.sneat.team", "custom_domain": true }
+  // ]
+  // (House style prefers apex-only + a zone Redirect Rule www -> apex 301;
+  // if you go that route, drop the www entry above.)
+}

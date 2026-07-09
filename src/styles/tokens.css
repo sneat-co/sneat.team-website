@@ -1,0 +1,39 @@
+/*
+ * sneat.team design tokens — "your team's rituals, in one place".
+ * A confident team-blue primary (agile boards, focus, trust) with a warm
+ * amber highlight — deliberately distinct from Moodometer's violet,
+ * sneat-work's indigo and ReQuoter's teal-green.
+ *
+ * NOTE: the --as-* variable NAMES are load-bearing (global.css maps the
+ * --color-* aliases onto them); only their values change per product.
+ */
+:root {
+  /* Brand — blue primary, with an amber highlight accent */
+  --as-indigo: #2563eb;         /* primary — CTAs, accents (blue-600) */
+  --as-indigo-strong: #1d4ed8;  /* hover / shade (blue-700) */
+  --as-violet: #93c5fd;         /* light accent (blue-300) */
+  --as-gold: #f59e0b;           /* highlight, used sparingly */
+  --as-ink: #16213a;            /* primary text + footer (deep navy-slate) */
+  --as-muted: #5b6478;          /* muted text */
+
+  /* Chrome */
+  --as-bg: #fafcff;             /* page background */
+  --as-surface: #ffffff;        /* cards */
+  --as-soft: #eef4fd;           /* alt section */
+  --as-hero-1: #e9f1fe;         /* hero gradient top */
+  --as-hero-2: #d3e3fc;         /* hero gradient bottom */
+  --as-border: #dde7f5;
+  --as-danger: #d64545;
+
+  /* Status pills */
+  --as-live-bg: #dbeafe;
+  --as-live-ink: #1e40af;
+  --as-soon-bg: #edf1f7;
+  --as-soon-ink: #5b6478;
+
+  /* Type & shape */
+  --as-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --as-radius: 16px;
+  --as-radius-pill: 999px;
+  --as-shadow: 0 10px 26px rgba(22, 33, 58, 0.12);
+}
