@@ -1,0 +1,1 @@
+import{d as n}from"./chunk-DARGG7ZR.js";import{$ as o,Aa as r}from"./chunk-DMSK62DK.js";var s=(()=>{class e extends n{static{this.\u0275fac=(()=>{let t;return function(a){return(t||(t=r(e)))(a||e)}})()}static{this.\u0275prov=o({token:e,factory:e.\u0275fac})}}return e})();export{s as a};

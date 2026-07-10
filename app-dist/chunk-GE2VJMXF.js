@@ -1,0 +1,1 @@
+import{c as r}from"./chunk-DARGG7ZR.js";import{a}from"./chunk-Q2R4QLAJ.js";import{$ as o,ea as t}from"./chunk-DMSK62DK.js";var d=(()=>{class e{spaceParams=t(r);listService=t(a);static \u0275fac=function(n){return new(n||e)};static \u0275prov=o({token:e,factory:e.\u0275fac})}return e})();export{d as a};

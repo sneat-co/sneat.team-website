@@ -1,0 +1,1 @@
+import{lb as n}from"./chunk-DMSK62DK.js";import"./chunk-YDOXD4O3.js";var c=(()=>{class e{static{this.\u0275fac=function(t){return new(t||e)}}static{this.\u0275cmp=n({type:e,selectors:[["sneat-dev-page"]],decls:0,vars:0,template:function(t,a){},encapsulation:2,changeDetection:0})}}return e})();export{c as DevPageComponent};

@@ -1,14 +1,17 @@
-// sneat.team landing worker.
+// Edge router for the single sneat.team origin.
 //
-//   POST /waitlist  -> validate an email, store {email, ts, source, plan} in KV,
-//                      return a small JSON body for the inline thank-you state.
-//                      `plan` is optional (set by the pricing-card CTAs).
-//   everything else -> the static Astro landing (env.ASSETS).
+//   POST /waitlist        -> validate an email, store {email, ts, source, plan}
+//                            in KV, return JSON for the inline thank-you state.
+//   reserved public path  -> the static Astro landing (or its own 404).
+//   everything else        -> the root-mounted Angular SPA (index.app.html shell).
 //
-// Same pattern as the Moodometer landing worker (trackus/landings-moodometer).
-// There is no root-mounted app yet: this is a landing + waitlist probe for the
-// Sprints & Retros / standups / mood-pulse suite. When the app ships, fold it
-// in following the root-mount pattern (index.app.html + reserved-path router).
+// The Astro landing owns `/` (dist/index.html); the Sneat.team Angular app is
+// mounted at the root and its SPA shell is stored as dist/index.app.html so the
+// two never collide (see scripts/assemble-app.mjs). Mirrors the requoter.app /
+// rsvp.express root-mount fold (sneat-libs docs/extension-standards, ADR 0001).
+//
+// The app build lives in sneat-co/sneat-apps (project `team-app`) and is
+// vendored into app-dist/ here — see scripts/assemble-app.mjs for why.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -59,15 +62,57 @@ async function handleWaitlist(request, env) {
   return json({ ok: true });
 }
 
+// Reserved public paths are landing-owned: an asset miss there 404s as the
+// landing rather than falling through to the app shell. The Astro landing is a
+// single-locale one-pager, so this is small. KEEP IN SYNC with the landing's
+// static output (@sneat/core reserved-public-path.ts is the canonical contract).
+function isReservedPublicPath(pathname) {
+  let p = pathname || '/';
+  if (p.length > 1 && p.endsWith('/')) p = p.replace(/\/+$/, '') || '/';
+  if (p === '/') return true;
+  if (p === '/waitlist') return true;
+  if (p === '/robots.txt') return true;
+  if (/^\/sitemap[-\w]*\.xml$/.test(p)) return true;
+  if (p === '/favicon.svg' || p === '/favicon.ico') return true;
+  if (p === '/og.png') return true;
+  if (p === '/manifest.webmanifest') return true;
+  if (p === '/.well-known' || p.startsWith('/.well-known/')) return true;
+  return false;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const p = url.pathname;
 
-    if (url.pathname === '/waitlist') {
+    if (p === '/waitlist') {
       if (request.method === 'POST') return handleWaitlist(request, env);
       return json({ ok: false, error: 'method_not_allowed' }, 405);
     }
 
-    return env.ASSETS.fetch(request);
+    // Serve a matching static asset: landing pages + the app's JS/CSS/assets.
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return res;
+
+    // Asset miss. Reserved public space never falls back to the app shell — a
+    // missing landing page or static file 404s as itself.
+    if (isReservedPublicPath(p)) return res;
+
+    // Application deep link (e.g. /login, /space/..., /my) -> serve the Angular
+    // SPA shell so the client router can take over, keeping the requested URL.
+    const shellUrl = new URL('/index.app.html', url.origin);
+    let shell = await env.ASSETS.fetch(new Request(shellUrl, request));
+    if (shell.status >= 301 && shell.status <= 308) {
+      const loc = shell.headers.get('location');
+      if (loc) {
+        shell = await env.ASSETS.fetch(
+          new Request(new URL(loc, url.origin), request),
+        );
+      }
+    }
+    // If the app shell isn't present (landing-only deploy), fall back to the
+    // landing so `/` still works and deep links show the landing home.
+    if (shell.status === 404) return res;
+    return new Response(shell.body, { status: 200, headers: shell.headers });
   },
 };
