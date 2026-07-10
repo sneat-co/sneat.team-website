@@ -17,12 +17,27 @@
   },
   // Waitlist signups: {email, ts, source} keyed by waitlist:<email>.
   // Created 2026-07-09 as `sneat_team_waitlist`.
+  // Purchases: {email, ts, session_id, tier} keyed by purchase:<session_id> —
+  // the durable record written by the Stripe webhook. Created 2026-07-10 as
+  // `sneat_team_purchases`.
   "kv_namespaces": [
     {
       "binding": "WAITLIST",
       "id": "b89a1b59dbf044528829b9e0c4b247f3"
+    },
+    {
+      "binding": "PURCHASES",
+      "id": "c0b002b6dcb04052b95608a0186144d1"
     }
-  ]
+  ],
+  // Stripe Team Lifetime price id. Empty = checkout is dark: POST
+  // /checkout/lifetime returns 503 checkout_not_configured and the landing
+  // falls back to the waitlist. To activate, set this to the live price id
+  // (price_...) AND set the STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET secrets
+  // (wrangler secret put ...). See docs/stripe-setup.md.
+  "vars": {
+    "STRIPE_PRICE_LIFETIME": ""
+  }
   // NOTE: the sneat.team Cloudflare zone EXISTS (id 3575c45b26f1e4e224fec71de78e6745,
   // created 2026-07-09) but the domain's nameservers do not point to Cloudflare
   // yet. Enable once NS point to Cloudflare, then redeploy:

@@ -9,6 +9,7 @@
     "build": "astro build && node scripts/assemble-app.mjs",
     "preview": "astro preview",
     "astro": "astro",
+    "test": "node --test",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {

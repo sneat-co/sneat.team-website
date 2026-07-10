@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Post-purchase landing for the Team Lifetime checkout. Stripe redirects here
+// with ?session_id=... on success_url. Static page — no server-side lookup; the
+// webhook is what durably records the purchase (see worker.js / KV purchases).
+---
+
+<BaseLayout
+  title="Thank you — Sneat.team Team Lifetime"
+  description="Your Sneat.team Team Lifetime purchase is confirmed. Welcome aboard."
+>
+  <section class="thanks-hero">
+    <div class="container thanks">
+      <p class="thanks-mark" aria-hidden="true">🎉</p>
+      <p class="eyebrow">Team Lifetime</p>
+      <h1>You're in — for good.</h1>
+      <p class="lede">
+        Thank you for backing Sneat.team early. Your Team Lifetime spot is
+        confirmed: one payment, the whole suite — Sprints &amp; Retros, daily
+        standups, Moodometer and IssueNumber.One — forever.
+      </p>
+      <p class="thanks-next">
+        We'll email your receipt and your onboarding invite shortly. As teams
+        come on board we'll bring you in — no subscription, no renewal, ever.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/">Back to Sneat.team</a>
+        <a
+          class="btn btn-secondary"
+          href="https://moodometer.sneat.team"
+          target="_blank"
+          rel="noopener">Explore Moodometer</a
+        >
+      </div>
+      <p class="microcopy">
+        Questions about your purchase? Reply to your receipt email and we'll
+        sort it out.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks-hero {
+    background: linear-gradient(
+      135deg,
+      var(--as-hero-1) 0%,
+      var(--as-hero-2) 100%
+    );
+    padding-block: var(--space-5);
+  }
+  .thanks {
+    max-width: 640px;
+    text-align: center;
+  }
+  .thanks-mark {
+    font-size: 3rem;
+    margin: 0 0 var(--space-1);
+  }
+  .thanks h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .lede {
+    font-size: 1.15rem;
+    margin-inline: auto;
+    color: var(--as-ink);
+    opacity: 0.82;
+  }
+  .thanks-next {
+    max-width: 52ch;
+    margin: var(--space-2) auto 0;
+    color: var(--color-text-muted);
+  }
+  .cta-row {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+  .microcopy {
+    margin-top: var(--space-2);
+    margin-bottom: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+</style>

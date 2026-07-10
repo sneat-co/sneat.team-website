@@ -78,7 +78,7 @@ const plans = [
       "One payment, no subscription",
       "Only the first 100 teams pay $299",
     ],
-    cta: "Reserve your lifetime spot",
+    cta: "Reserve for $299",
     featured: true,
   },
   {
@@ -275,6 +275,10 @@ const platform = [
         Selected plan: <strong id="waitlist-plan-name"></strong>
       </p>
 
+      <p class="checkout-note" id="checkout-note" hidden>
+        Checkout opening soon — the waitlist locks in your $299 launch price.
+      </p>
+
       <form id="waitlist-form" class="waitlist-form" novalidate>
         <input type="hidden" name="plan" value="" />
         <label class="visually-hidden" for="waitlist-email">Work email</label>
@@ -309,14 +313,55 @@ const platform = [
   const planInput = form.elements.namedItem("plan") as HTMLInputElement;
   const planChip = document.getElementById("waitlist-plan")!;
   const planName = document.getElementById("waitlist-plan-name")!;
+  const checkoutNote = document.getElementById("checkout-note")!;
+
+  // Reflect a chosen plan into the waitlist form (chip + hidden input).
+  function selectPlan(id: string, name: string) {
+    planInput.value = id;
+    planName.textContent = name;
+    planChip.hidden = !id;
+  }
 
   // Pricing-card CTAs: remember the chosen plan, show it above the form.
   document.querySelectorAll<HTMLAnchorElement>("[data-plan]").forEach((a) => {
     a.addEventListener("click", () => {
-      planInput.value = a.dataset.plan || "";
-      planName.textContent = a.dataset.planName || "";
-      planChip.hidden = !planInput.value;
+      selectPlan(a.dataset.plan || "", a.dataset.planName || "");
+      // Reset the fallback note unless the lifetime handler re-shows it.
+      if (a.dataset.plan !== "lifetime") checkoutNote.hidden = true;
     });
+  });
+
+  // Team Lifetime CTA: try Stripe Checkout first. When checkout isn't wired up
+  // yet (503 checkout_not_configured), fall back to the waitlist with the
+  // lifetime plan and a "checkout opening soon" note — the current behavior.
+  const lifetimeCta = document.querySelector<HTMLAnchorElement>(
+    '[data-plan="lifetime"]',
+  );
+  lifetimeCta?.addEventListener("click", async (e) => {
+    e.preventDefault();
+    const btn = lifetimeCta;
+    const original = btn.textContent;
+    btn.setAttribute("aria-busy", "true");
+    btn.textContent = "Opening checkout…";
+    try {
+      const res = await fetch("/checkout/lifetime", { method: "POST" });
+      const data = await res.json().catch(() => ({ ok: false }));
+      if (res.ok && data.ok && data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      // Not configured (or unavailable): fall back to the waitlist.
+      selectPlan("lifetime", "Team Lifetime");
+      checkoutNote.hidden = false;
+    } catch {
+      selectPlan("lifetime", "Team Lifetime");
+      checkoutNote.hidden = false;
+    } finally {
+      btn.removeAttribute("aria-busy");
+      btn.textContent = original;
+      // Only jump to the waitlist when we didn't redirect to checkout.
+      window.location.hash = "#waitlist";
+    }
   });
 
   form.addEventListener("submit", async (e) => {
@@ -549,6 +594,17 @@ const platform = [
     border: 1px solid var(--color-accent);
     color: var(--color-text);
     font-size: 0.9rem;
+  }
+  .checkout-note {
+    max-width: 42ch;
+    margin: var(--space-1) auto 0;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--as-radius);
+    background: color-mix(in srgb, var(--as-gold) 10%, var(--color-surface));
+    border: 1px solid var(--as-gold);
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-weight: 600;
   }
   .waitlist-form {
     display: flex;
