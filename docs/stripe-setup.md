@@ -108,3 +108,7 @@ pnpm test   # node --test — signature verify, tolerance, config-missing 503
 ```
 
 No network, KV, or wrangler needed; safe to run in CI.
+
+## Refund policy (founder decision 2026-07-10)
+
+Team Lifetime carries a **90-day money-back guarantee — full refund, no questions**. Runbook: Stripe Dashboard → Payments → refund the payment in full (Stripe does not return its original processing fee — accepted cost); then delete the purchase record from the `sneat_team_purchases` KV namespace and, if a team was provisioned, downgrade it to Free. Refund requests arrive via alex@sneat.co until support tooling exists.
