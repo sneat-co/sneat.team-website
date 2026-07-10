@@ -288,11 +288,13 @@ export default {
       return json({ ok: false, error: 'method_not_allowed' }, 405);
     }
 
-    // The thank-you page is a real landing asset (dist/thanks/index.html). Serve
-    // it explicitly so success_url `/thanks?session_id=...` always 200s.
+    // The thank-you page is a real landing asset (built to dist/thanks/). The
+    // asset layer 307-redirects both `/thanks` and `/thanks/index.html` to the
+    // canonical `/thanks/`, so fetch that directly and return it as a clean 200
+    // — success_url `/thanks?session_id=...` must not bounce through a redirect.
     if (p === '/thanks' && request.method === 'GET') {
       const asset = await env.ASSETS.fetch(
-        new Request(new URL('/thanks/index.html', url.origin), request),
+        new Request(new URL('/thanks/', url.origin), request),
       );
       if (asset.status === 200) {
         return new Response(asset.body, {
