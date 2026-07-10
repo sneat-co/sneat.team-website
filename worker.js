@@ -18,8 +18,9 @@
 // two never collide (see scripts/assemble-app.mjs). Mirrors the requoter.app /
 // rsvp.express root-mount fold (sneat-libs docs/extension-standards, ADR 0001).
 //
-// The app build lives in sneat-co/sneat-apps (project `team-app`) and is
-// vendored into app-dist/ here — see scripts/assemble-app.mjs for why.
+// The app build lives in sneat-co/sneat-team (product repo, project `team-app`)
+// and is vendored into app-dist/ here via that repo's scripts/vendor-app-dist.mjs
+// — see scripts/assemble-app.mjs for why the bundle is committed.
 //
 // PAYMENTS ARE DARK-LAUNCHED: the checkout + webhook code ships complete but
 // stays inert until the founder sets STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET

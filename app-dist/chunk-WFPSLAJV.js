@@ -1,1 +1,0 @@
-import{g as o}from"./chunk-757AMP37.js";import{aa as i,mb as t}from"./chunk-DMSK62DK.js";var s=(()=>{class e{static{this.\u0275fac=function(r){return new(r||e)}}static{this.\u0275mod=t({type:e})}static{this.\u0275inj=i({providers:[o]})}}return e})();export{s as a};

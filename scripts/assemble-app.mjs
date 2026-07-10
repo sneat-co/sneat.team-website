@@ -7,13 +7,14 @@
 //   dist/<hashed js/css>, dist/assets/, dist/svg/ -> the app's own static files
 //                           (hashed names never collide with Astro's _astro/).
 //
-// The app is BUILT IN A DIFFERENT REPO (sneat-co/sneat-apps, project `team-app`
-// — the interim composition root for team spaces until the sneat-team repo
-// reboot consumes the published @sneat/ext-scrumspace-* packages). Because CI
-// here only builds the Astro landing, the app build is vendored into `app-dist/`
-// and refreshed with:
-//   (in sneat-apps)  pnpm nx build team-app --configuration=production
-//   (here)           rsync -a --delete ../sneat-apps/dist/apps/team-app/browser/ app-dist/
+// The app is BUILT IN A DIFFERENT REPO (sneat-co/sneat-team, project `team-app`
+// — the product repo's composition root for team spaces, consuming the
+// published @sneat/ext-scrumspace-* packages). Because CI here only builds the
+// Astro landing, the app build is vendored into `app-dist/` and refreshed from
+// that repo's vendor script (its source of truth for this bundle):
+//   (in sneat-team/frontend)  node scripts/vendor-app-dist.mjs ../../sneat.team-website/app-dist
+//   (== nx build team-app --configuration=production, then delete-then-copy
+//    dist/apps/team-app/browser/ -> app-dist/ here)
 // Committing the bundle keeps `pnpm build` here reproducible in CI (no
 // cross-repo checkout needed) — mirrors the requoter/assetus root-mount fold,
 // which build the app in-repo.

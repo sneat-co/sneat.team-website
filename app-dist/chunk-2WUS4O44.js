@@ -1,1 +1,0 @@
-import{ca as o}from"./chunk-DMSK62DK.js";var n=new o("loggerFactory"),g={getLogger(r){if(!r)throw new Error("Logger name is required");return{debug:console.log,info:console.log,error:console.error,warn:console.warn}}};export{n as a,g as b};
