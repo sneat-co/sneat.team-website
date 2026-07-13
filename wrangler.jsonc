@@ -1,50 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Worker name matches the domain (sneat.team) so it is identifiable in the
-  // Cloudflare dashboard.
+  // Worker name matches the domain (sneat.team). It is now a REDIRECT worker:
+  // sneat.team is the merged Team module of Sneat.work, not a standalone site.
+  // See worker.js and sneat-specs 0005-sneat-work-hosting-and-team-merge.
   "name": "sneat-team",
   "compatibility_date": "2026-06-23",
   "workers_dev": true,
-  // Landing-only worker: static Astro site + a tiny POST /waitlist API.
-  // run_worker_first keeps the Worker authoritative so /waitlist is handled
-  // in code before the asset layer (see worker.js).
-  "main": "worker.js",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": true,
-    "not_found_handling": "none"
-  },
-  // Waitlist signups: {email, ts, source} keyed by waitlist:<email>.
-  // Created 2026-07-09 as `sneat_team_waitlist`.
-  // Purchases: {email, ts, session_id, tier} keyed by purchase:<session_id> —
-  // the durable record written by the Stripe webhook. Created 2026-07-10 as
-  // `sneat_team_purchases`.
-  "kv_namespaces": [
-    {
-      "binding": "WAITLIST",
-      "id": "b89a1b59dbf044528829b9e0c4b247f3"
-    },
-    {
-      "binding": "PURCHASES",
-      "id": "c0b002b6dcb04052b95608a0186144d1"
-    }
-  ],
-  // Stripe Team Lifetime price id. Empty = checkout is dark: POST
-  // /checkout/lifetime returns 503 checkout_not_configured and the landing
-  // falls back to the waitlist. To activate, set this to the live price id
-  // (price_...) AND set the STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET secrets
-  // (wrangler secret put ...). See docs/stripe-setup.md.
-  "vars": {
-    "STRIPE_PRICE_LIFETIME": ""
-  }
-  // NOTE: the sneat.team Cloudflare zone EXISTS (id 3575c45b26f1e4e224fec71de78e6745,
-  // created 2026-07-09) but the domain's nameservers do not point to Cloudflare
-  // yet. Enable once NS point to Cloudflare, then redeploy:
+  "main": "worker.js"
+  // Retained for reference: the former landing used WAITLIST + PURCHASES KV
+  // (b89a1b59…, c0b002b6…) and a dark Stripe checkout. Those bindings are gone
+  // now that the domain only redirects; the KV data is kept in Cloudflare and the
+  // old code is in this repo's git history.
+  //
+  // NOTE: the sneat.team Cloudflare zone EXISTS (id
+  // 3575c45b26f1e4e224fec71de78e6745) but nameservers may not point to Cloudflare
+  // yet. Enable the redirect routes once NS point to Cloudflare, then redeploy:
   // "routes": [
-  //   { "pattern": "sneat.team", "custom_domain": true },
-  //   { "pattern": "www.sneat.team", "custom_domain": true }
+  //   { "pattern": "sneat.team/*", "zone_name": "sneat.team" },
+  //   { "pattern": "www.sneat.team/*", "zone_name": "sneat.team" },
+  //   { "pattern": "app.sneat.team/*", "zone_name": "sneat.team" }
   // ]
-  // (House style prefers apex-only + a zone Redirect Rule www -> apex 301;
-  // if you go that route, drop the www entry above.)
 }
