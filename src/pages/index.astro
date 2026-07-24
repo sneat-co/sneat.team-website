@@ -36,32 +36,50 @@ const tools = [
   },
 ];
 
-// Launch pricing — founder-approved 2026-07-10 (backstage:
-// spec/ideas/seeds/sneat-team-vs-sportius.md § Pricing — APPROVED).
-// One subscription covers the whole suite; no checkout yet, so every CTA
-// joins the waitlist with a `plan` field. Keep numbers in sync with the
-// IssueNumber.one landing (issue-number-one/landings).
+// Launch pricing — SETTLED ladder v2 (founder, 2026-07-24; backstage:
+// strategy/pricing.md § "SETTLED ladder v2"). Supersedes the 2026-07-10
+// ladder (backstage: spec/ideas/seeds/sneat-team-vs-sportius.md § Pricing).
+// Published tiers are Free, Pro, Team and Company; Business/Enterprise are
+// defined but not published yet — shown as a single contact line, not a
+// card. Pricing is flat per account except Company, which is per seat.
+// No checkout yet for these tiers, so every CTA joins the waitlist with a
+// `plan` field — only Team Lifetime has a live Stripe flow. Keep numbers in
+// sync with the IssueNumber.one landing (issue-number-one/landings).
 const plans = [
   {
     id: "free",
     name: "Free",
     price: "$0",
-    priceNote: "free forever",
+    priceNote: "free forever · per account",
     points: [
       "1 team, up to 5 members",
-      "30-day history",
+      "Starter usage: AI-testing turns & saved recordings",
       "The whole suite included",
       "IssueNumber.One public boards — free forever",
     ],
     cta: "Join the waitlist",
   },
   {
+    id: "pro",
+    name: "Pro",
+    price: "$9/mo",
+    priceNote: "per account",
+    points: [
+      "Everything in Free, with much higher usage",
+      "More AI-testing turns & saved recordings",
+      "For individuals and tiny crews who hit Free's limits",
+      "The whole suite included",
+    ],
+    cta: "Join the waitlist",
+  },
+  {
     id: "team",
     name: "Team",
-    price: "$9/mo",
-    priceNote: "or $90/yr — 2 months free",
+    price: "$29/mo",
+    priceNote: "flat · per account, not per seat",
     points: [
-      "1 team, no member cap",
+      "1 team, up to 10 members",
+      "Whole-team price — invite everyone, no per-seat math",
       "Full history",
       "Sprints & Retros, standups, Moodometer, IssueNumber.One",
     ],
@@ -74,7 +92,7 @@ const plans = [
     price: "$299",
     priceNote: "one-time · then $499",
     points: [
-      "Everything in Team, forever",
+      "Lifetime deducts the Team subscription's cost from whatever plan you're on — forever",
       "One payment, no subscription",
       "Only the first 100 teams pay $299",
       "90-day money-back guarantee — full refund, no questions",
@@ -85,28 +103,14 @@ const plans = [
   {
     id: "company",
     name: "Company",
-    price: "$99/mo",
-    priceNote: "or $999/yr",
+    price: "$9/seat/mo",
+    priceNote: "per seat, per month",
     points: [
-      "Up to 15 teams",
-      "3-level hierarchy: organization → departments → teams",
+      "Multiple flat teams, each with its own silo",
+      "Up to 100 users",
       "Everything in Team, for every team",
     ],
     cta: "Join the waitlist",
-  },
-  {
-    id: "corporate",
-    name: "Corporate",
-    price: "from $10K/yr",
-    priceNote: "contact us",
-    points: [
-      "Unlimited teams, unlimited nested hierarchy",
-      "SSO",
-      "Bring-your-own GitHub storage with audit",
-      "AI executive summaries",
-      "Priority support",
-    ],
-    cta: "Contact us",
   },
 ];
 
@@ -261,6 +265,13 @@ const platform = [
           </article>
         ))}
       </div>
+
+      <p class="pricing-footnote text-center">
+        Larger organization? Hierarchical teams and enterprise controls —
+        <a href="mailto:hello@sneat.co?subject=Sneat.team%20%E2%80%94%20Business%2FEnterprise%20plan"
+          >talk to us</a
+        >.
+      </p>
 
       <p class="pricing-soul text-center">
         Scarce votes and anonymity are in every plan — including Free. They're
@@ -582,9 +593,18 @@ const platform = [
     padding: 0.65rem 0.9rem;
     text-align: center;
   }
-  .pricing-soul {
+  .pricing-footnote {
     max-width: 640px;
     margin: var(--space-3) auto 0;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+  }
+  .pricing-footnote a {
+    font-weight: 600;
+  }
+  .pricing-soul {
+    max-width: 640px;
+    margin: var(--space-2) auto 0;
     font-size: 1rem;
     font-weight: 600;
     color: var(--color-text);
