@@ -12,5 +12,7 @@ onlyBuiltDependencies:
   - workerd
 
 overrides:
+  http-cache-semantics: ^4.3.0
   js-yaml: ^5.0.0
   svgo: ^4.1.0
+  undici@8: ^8.11.2

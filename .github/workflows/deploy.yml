@@ -12,6 +12,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
@@ -21,7 +24,7 @@ jobs:
     uses: sneat-co/cicd/.github/workflows/cf-deploy.yml@main
     with:
       working-directory: .
-      build-command: pnpm build
+      build-command: pnpm test && pnpm build
       cloudflare-account-id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     secrets:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
