@@ -19,7 +19,15 @@ this repo:
   history. The former Astro landing + waitlist/Stripe backend are also in
   history; the `WAITLIST` / `PURCHASES` KV data is retained in Cloudflare.
 
-**Canonical homes:** marketing → [sneat.work/team/](https://sneat.work/team/) ·
-app → [app.sneat.work](https://app.sneat.work).
+**Canonical homes (since 2026-12-10, [backstage ADR 0039](https://github.com/sneat-co/backstage/blob/main/docs/decisions/0039-sneat-app-and-sneat-work-domain-layout.md)):**
+Sneat Work is root-mounted on `sneat.work` — marketing → [sneat.work/en/team/](https://sneat.work/en/team/),
+app → `sneat.work/<app path>`. `app.sneat.work` only redirects to `sneat.work`.
+
+The two rules above still target the pre-ADR addresses. They keep working
+through one extra hop (`sneat.work/team/` → `/en/team/`, `app.sneat.work/<path>`
+→ `sneat.work/<path>`). Retarget them (zone Rulesets edit) to
+`https://sneat.work/en/team/` and `https://sneat.work/<path>` to drop the hop.
+
 Decisions: [`sneat-work` idea](https://github.com/sneat-co/backstage/blob/main/spec/ideas/sneat-work.md),
-[hosting ADR 0005](https://github.com/sneat-co/sneat-specs/blob/main/spec/decisions/0005-sneat-work-hosting-and-team-merge.md).
+[hosting ADR 0005](https://github.com/sneat-co/sneat-specs/blob/main/spec/decisions/0005-sneat-work-hosting-and-team-merge.md)
+(app hosting superseded by ADR 0039).
